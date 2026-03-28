@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Révision Permis de Conduire</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0f1e;
+    --bg2: #111827;
+    --card: #141d30;
+    --card2: #1a2540;
+    --border: #243052;
+    --red: #e63946;
+    --red2: #ff6b74;
+    --blue: #4361ee;
+    --blue2: #7289f5;
+    --green: #2dc653;
+    --green2: #52e87a;
+    --orange: #f4a261;
+    --text: #e8ecf4;
+    --text2: #8fa0c0;
+    --text3: #4d6080;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #0a0f1e 0%, #0d1b3e 60%, #1a0a0f 100%);
+    padding: 40px 32px 32px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(67,97,238,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .logo-icon {
+    width: 52px; height: 52px;
+    background: linear-gradient(135deg, var(--red), #c1121f);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    box-shadow: 0 8px 24px rgba(230,57,70,0.35);
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--white);
+  }
+
+  h1 span { color: var(--red2); }
+
+  .subtitle {
+    color: var(--text2);
+    font-size: 15px;
+    margin-top: 6px;
+    font-weight: 300;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+
+  .stat-chip {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 8px 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text2);
+  }
+
+  .stat-chip .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+  }
+
+  /* NAV TABS */
+  .nav-tabs {
+    display: flex;
+    gap: 0;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    overflow-x: auto;
+  }
+
+  .nav-tab {
+    padding: 16px 22px;
+    cursor: pointer;
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text3);
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-tab:hover { color: var(--text2); }
+  .nav-tab.active { color: var(--white); border-bottom-color: var(--red); }
+
+  .nav-tab .count {
+    background: var(--card2);
+    border-radius: 100px;
+    padding: 2px 8px;
+    font-size: 11px;
+    color: var(--text2);
+  }
+
+  .nav-tab.active .count { background: var(--red); color: white; }
+
+  /* MAIN CONTENT */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 20px;
+  }
+
+  /* SECTION HEADER */
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .section-title span { color: var(--text2); font-size: 14px; font-weight: 400; margin-left: 8px; }
+
+  /* CONTROLS */
+  .controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-primary {
+    background: var(--red);
+    color: white;
+  }
+  .btn-primary:hover { background: var(--red2); transform: translateY(-1px); }
+
+  .btn-ghost {
+    background: var(--card);
+    color: var(--text2);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { background: var(--card2); color: var(--text); }
+
+  .btn-success {
+    background: rgba(45,198,83,0.15);
+    color: var(--green2);
+    border: 1px solid rgba(45,198,83,0.25);
+  }
+
+  /* PROGRESS */
+  .progress-wrap {
+    margin-bottom: 28px;
+  }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--text2);
+  }
+
+  .progress-bar {
+    height: 6px;
+    background: var(--card2);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--red), var(--red2));
+    border-radius: 100px;
+    transition: width 0.4s ease;
+  }
+
+  /* CARD AREA */
+  .card-area {
+    perspective: 1000px;
+    margin-bottom: 24px;
+  }
+
+  .flashcard {
+    width: 100%;
+    min-height: 300px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+  }
+
+  .flashcard.flipped { transform: rotateY(180deg); }
+
+  .card-face {
+    position: absolute;
+    width: 100%;
+    min-height: 300px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 20px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .card-front {
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  .card-back {
+    background: linear-gradient(135deg, #0d2a1f, #0f2e37);
+    border: 1px solid rgba(45,198,83,0.2);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    transform: rotateY(180deg);
+  }
+
+  .card-category-badge {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    padding: 5px 12px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .badge-qser { background: rgba(67,97,238,0.2); color: var(--blue2); border: 1px solid rgba(67,97,238,0.3); }
+  .badge-secours { background: rgba(230,57,70,0.15); color: var(--red2); border: 1px solid rgba(230,57,70,0.25); }
+  .badge-verif { background: rgba(244,162,97,0.15); color: var(--orange); border: 1px solid rgba(244,162,97,0.25); }
+
+  .card-num {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    color: var(--text3);
+    font-weight: 600;
+  }
+
+  .card-question {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(16px, 2.5vw, 22px);
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--white);
+    max-width: 600px;
+  }
+
+  .card-hint {
+    margin-top: 20px;
+    color: var(--text3);
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .card-answer {
+    font-size: clamp(15px, 2vw, 18px);
+    line-height: 1.7;
+    color: #b8f5cc;
+    max-width: 600px;
+  }
+
+  .card-answer-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--green);
+    margin-bottom: 16px;
+  }
+
+  /* NAVIGATION */
+  .card-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .nav-btn {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text2);
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .nav-btn:hover:not(:disabled) { background: var(--card2); color: var(--white); border-color: var(--blue); }
+  .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+  .nav-counter {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text2);
+    min-width: 80px;
+    text-align: center;
+  }
+
+  /* RESULT BUTTONS */
+  .result-btns {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .result-btn {
+    border-radius: 12px;
+    padding: 12px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-know {
+    background: rgba(45,198,83,0.15);
+    color: var(--green2);
+    border: 1px solid rgba(45,198,83,0.3);
+  }
+  .btn-know:hover { background: rgba(45,198,83,0.25); }
+
+  .btn-review {
+    background: rgba(244,162,97,0.12);
+    color: var(--orange);
+    border: 1px solid rgba(244,162,97,0.25);
+  }
+  .btn-review:hover { background: rgba(244,162,97,0.22); }
+
+  /* SECTIONS */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* GRID for ALL cards view */
+  .questions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .q-card:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,0,0,0.3); }
+  .q-card.known { border-color: rgba(45,198,83,0.3); background: linear-gradient(135deg, #0d2215, var(--card)); }
+  .q-card.to-review { border-color: rgba(244,162,97,0.3); background: linear-gradient(135deg, #1e1506, var(--card)); }
+
+  .q-card-badge {
+    display: inline-flex;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+
+  .q-card-question {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  .q-card-status {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 16px;
+  }
+
+  /* STATS SECTION */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--white);
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--text2);
+    margin-top: 4px;
+  }
+
+  .stat-card.green .stat-num { color: var(--green2); }
+  .stat-card.orange .stat-num { color: var(--orange); }
+  .stat-card.red .stat-num { color: var(--red2); }
+
+  /* SEARCH */
+  .search-wrap {
+    margin-bottom: 20px;
+  }
+
+  .search-input {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-input:focus { border-color: var(--blue); }
+  .search-input::placeholder { color: var(--text3); }
+
+  /* FILTER CHIPS */
+  .filter-chips {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .filter-chip {
+    padding: 7px 16px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text2);
+    transition: all 0.2s;
+  }
+  .filter-chip:hover { background: var(--card2); }
+  .filter-chip.active { border-color: transparent; color: white; }
+  .filter-chip.all.active { background: var(--blue); }
+  .filter-chip.qser.active { background: var(--blue); }
+  .filter-chip.secours.active { background: var(--red); }
+  .filter-chip.verif.active { background: var(--orange); color: #1a0e00; }
+
+  /* EMPTY STATE */
+  .empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text3);
+    font-size: 15px;
+  }
+
+  /* FLASHCARD COMPLETE */
+  .session-complete {
+    text-align: center;
+    padding: 60px 20px;
+    display: none;
+  }
+
+  .session-complete h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .session-complete p { color: var(--text2); margin-bottom: 28px; font-size: 16px; }
+
+  .score-ring {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: conic-gradient(var(--green) var(--pct), var(--card2) 0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 28px;
+    position: relative;
+  }
+  .score-ring::before {
+    content: '';
+    width: 88px; height: 88px;
+    background: var(--bg2);
+    border-radius: 50%;
+    position: absolute;
+  }
+  .score-ring-text {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--white);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* TOOLTIP / SNACKBAR */
+  .snackbar {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 24px;
+    font-size: 14px;
+    color: var(--text);
+    transition: transform 0.3s ease;
+    z-index: 999;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  }
+  .snackbar.show { transform: translateX(-50%) translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    header { padding: 28px 20px 24px; }
+    main { padding: 20px 16px; }
+    .card-face { padding: 28px 24px; }
+    .stats-bar { gap: 10px; }
+    .stat-chip { font-size: 12px; padding: 6px 14px; }
+  }
+
+  /* ANIMATED BG */
+  .bg-dots {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.03;
+    background-image: radial-gradient(circle, white 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  main, header, .nav-tabs { position: relative; z-index: 1; }
+
+  .flip-hint {
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-dots"></div>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">🚗</div>
+    <div>
+      <h1>Révision <span>Permis</span></h1>
+    </div>
+  </div>
+  <p class="subtitle">Banque officielle de questions — DSR/BRPCE — 1er janvier 2023</p>
+  <div class="stats-bar">
+    <div class="stat-chip"><span class="dot" style="background:#4361ee"></span> <span id="qser-count">0</span> questions sécurité</div>
+    <div class="stat-chip"><span class="dot" style="background:#e63946"></span> <span id="secours-count">0</span> premiers secours</div>
+    <div class="stat-chip"><span class="dot" style="background:#f4a261"></span> <span id="verif-count">0</span> vérifications</div>
+    <div class="stat-chip" id="save-indicator" style="opacity:0;transition:opacity 0.4s;border-color:rgba(45,198,83,0.3)">
+      <span class="dot" style="background:var(--green)"></span>
+      <span id="save-label">Sauvegardé</span>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-tabs">
+  <button class="nav-tab active" onclick="showSection('flash')">
+    ⚡ Flashcards <span class="count" id="tab-count-flash">0</span>
+  </button>
+  <button class="nav-tab" onclick="showSection('browse')">
+    📋 Toutes les questions <span class="count" id="tab-count-browse">0</span>
+  </button>
+  <button class="nav-tab" onclick="showSection('progress')">
+    📊 Ma progression
+  </button>
+</nav>
+
+<main>
+
+  <!-- FLASHCARD SECTION -->
+  <div class="section active" id="section-flash">
+    <div class="section-header">
+      <div class="section-title">Flashcards <span id="flash-subtitle">Mode apprentissage</span></div>
+      <div class="controls">
+        <button class="btn btn-ghost" onclick="toggleFilter('qser')">🔵 Sécu. routière</button>
+        <button class="btn btn-ghost" onclick="toggleFilter('secours')">🔴 Premiers secours</button>
+        <button class="btn btn-ghost" onclick="toggleFilter('verif')">🟠 Vérifications</button>
+        <button class="btn btn-primary" onclick="shuffleDeck()">🔀 Mélanger</button>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-info">
+        <span id="progress-label">Carte 1 sur 0</span>
+        <span id="progress-pct">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    </div>
+
+    <div class="card-area" id="card-area">
+      <div class="flashcard" id="flashcard" onclick="flipCard()">
+        <div class="card-face card-front">
+          <span class="card-category-badge badge-qser" id="card-badge">QSER</span>
+          <span class="card-num" id="card-num">#1</span>
+          <p class="card-question" id="card-question">Chargement...</p>
+          <p class="card-hint flip-hint">👆 Cliquez pour voir la réponse</p>
+        </div>
+        <div class="card-face card-back">
+          <p class="card-answer-label">✅ Réponse</p>
+          <p class="card-answer" id="card-answer">...</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="result-btns" class="result-btns" style="display:none">
+      <button class="result-btn btn-know" onclick="markCard(true)">✅ Je sais !</button>
+      <button class="result-btn btn-review" onclick="markCard(false)">🔁 À revoir</button>
+    </div>
+
+    <div class="card-navigation" id="card-nav">
+      <button class="nav-btn" id="btn-prev" onclick="prevCard()" disabled>←</button>
+      <span class="nav-counter" id="nav-counter">1 / 0</span>
+      <button class="nav-btn" id="btn-next" onclick="nextCard()">→</button>
+    </div>
+
+    <div class="session-complete" id="session-complete">
+      <div class="score-ring" id="score-ring" style="--pct:0deg">
+        <span class="score-ring-text" id="score-text">0%</span>
+      </div>
+      <h2>Session terminée ! 🎉</h2>
+      <p id="session-msg">Vous avez revu toutes les cartes de cette session.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="restartWithWeak()">🔁 Revoir les difficiles</button>
+        <button class="btn btn-ghost" onclick="restartAll()">↺ Tout recommencer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BROWSE SECTION -->
+  <div class="section" id="section-browse">
+    <div class="section-header">
+      <div class="section-title">Toutes les questions</div>
+      <button class="btn btn-primary" onclick="openCard(currentBrowseIdx)">⚡ Mode flashcard</button>
+    </div>
+
+    <div class="search-wrap">
+      <input type="text" class="search-input" placeholder="🔍 Rechercher une question..." oninput="filterQuestions(this.value)" id="search-input">
+    </div>
+
+    <div class="filter-chips">
+      <button class="filter-chip all active" onclick="setFilter('all', this)">Toutes</button>
+      <button class="filter-chip qser" onclick="setFilter('qser', this)">🔵 Sécurité routière</button>
+      <button class="filter-chip secours" onclick="setFilter('secours', this)">🔴 Premiers secours</button>
+      <button class="filter-chip verif" onclick="setFilter('verif', this)">🟠 Vérifications</button>
+      <button class="filter-chip" style="border-color:rgba(45,198,83,0.3);color:#52e87a" onclick="setFilter('known', this)">✅ Sus</button>
+      <button class="filter-chip" style="border-color:rgba(244,162,97,0.3);color:#f4a261" onclick="setFilter('to-review', this)">🔁 À revoir</button>
+    </div>
+
+    <div class="questions-grid" id="questions-grid"></div>
+  </div>
+
+  <!-- PROGRESS SECTION -->
+  <div class="section" id="section-progress">
+    <div class="section-title" style="margin-bottom:24px">📊 Ma progression</div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num" id="stat-total">0</div>
+        <div class="stat-label">Questions totales</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-num" id="stat-known">0</div>
+        <div class="stat-label">Maitrisées ✅</div>
+      </div>
+      <div class="stat-card orange">
+        <div class="stat-num" id="stat-review">0</div>
+        <div class="stat-label">À revoir 🔁</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-num" id="stat-unseen">0</div>
+        <div class="stat-label">Non vues</div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:32px">
+      <div class="progress-info"><span>Progression globale</span><span id="global-pct">0%</span></div>
+      <div class="progress-bar" style="height:12px"><div class="progress-fill" id="global-fill" style="width:0%"></div></div>
+    </div>
+
+    <!-- By category -->
+    <div style="display:grid;gap:16px">
+      <div class="q-card" style="cursor:default">
+        <div class="q-card-badge badge-qser" style="margin-bottom:12px">🔵 Sécurité routière</div>
+        <div class="progress-bar"><div class="progress-fill" id="fill-qser" style="width:0%;background:linear-gradient(90deg,#4361ee,#7289f5)"></div></div>
+        <div class="progress-info" style="margin-top:6px;margin-bottom:0"><span id="pct-qser">0%</span><span id="num-qser">0 / 0</span></div>
+      </div>
+      <div class="q-card" style="cursor:default">
+        <div class="q-card-badge badge-secours" style="margin-bottom:12px">🔴 Premiers secours</div>
+        <div class="progress-bar"><div class="progress-fill" id="fill-secours" style="width:0%;background:linear-gradient(90deg,#e63946,#ff6b74)"></div></div>
+        <div class="progress-info" style="margin-top:6px;margin-bottom:0"><span id="pct-secours">0%</span><span id="num-secours">0 / 0</span></div>
+      </div>
+      <div class="q-card" style="cursor:default">
+        <div class="q-card-badge badge-verif" style="margin-bottom:12px">🟠 Vérifications</div>
+        <div class="progress-bar"><div class="progress-fill" id="fill-verif" style="width:0%;background:linear-gradient(90deg,#f4a261,#ffc08a)"></div></div>
+        <div class="progress-info" style="margin-top:6px;margin-bottom:0"><span id="pct-verif">0%</span><span id="num-verif">0 / 0</span></div>
+      </div>
+    </div>
+
+    <div style="margin-top:28px;text-align:center">
+      <button class="btn btn-ghost" onclick="resetProgress()">🗑️ Réinitialiser la progression</button>
+    </div>
+  </div>
+
+</main>
+
+<div class="snackbar" id="snackbar"></div>
+
+<script>
+// =====================
+// QUESTIONS DATA
+// =====================
+const questions = [
+  // QSER - SÉCURITÉ ROUTIÈRE
+  { id:'q1', cat:'qser', question:"Pourquoi doit-on régler la hauteur des feux ?", answer:"Pour ne pas éblouir les autres usagers." },
+  { id:'q2', cat:'qser', question:"Pourquoi est-il préférable d'utiliser un liquide lave-glace spécial en hiver ?", answer:"Pour éviter le gel du liquide." },
+  { id:'q3', cat:'qser', question:"Quel est l'intérêt de la position nuit du rétroviseur intérieur ?", answer:"Ne pas être ébloui par les feux du véhicule suiveur." },
+  { id:'q4', cat:'qser', question:"Citez un endroit où l'on peut trouver les pressions préconisées pour les pneumatiques.", answer:"Soit sur une plaque sur une portière, soit dans la notice d'utilisation du véhicule, soit au niveau de la trappe à carburant." },
+  { id:'q5', cat:'qser', question:"Quelles sont les précautions à prendre en cas d'installation d'un porte-vélo ?", answer:"La plaque d'immatriculation et les feux doivent être visibles." },
+  { id:'q6', cat:'qser', question:"En cas de panne ou d'accident, quel accessoire de sécurité (autre que le gilet) est obligatoire ?", answer:"Le triangle de pré-signalisation." },
+  { id:'q7', cat:'qser', question:"Quelle est la conséquence d'un niveau insuffisant du liquide de frein ?", answer:"Une perte d'efficacité du freinage." },
+  { id:'q8a', cat:'qser', question:"Quels sont les deux autres documents obligatoires à présenter en cas de contrôle par les forces de l'ordre ? (avec le certificat d'immatriculation)", answer:"L'attestation d'assurance et le permis de conduire." },
+  { id:'q8b', cat:'qser', question:"Quels sont les deux autres documents obligatoires à présenter en cas de contrôle par les forces de l'ordre ? (avec l'attestation d'assurance)", answer:"Le certificat d'immatriculation (carte grise) et le permis de conduire." },
+  { id:'q9', cat:'qser', question:"Quel est le risque de circuler avec des balais d'essuie-glace défectueux ?", answer:"Une mauvaise visibilité en cas d'intempéries." },
+  { id:'q10', cat:'qser', question:"Quelles sont les précautions à prendre lors du remplissage du réservoir ?", answer:"Arrêter le moteur, ne pas fumer, ne pas téléphoner." },
+  { id:'q11', cat:'qser', question:"Quel est le principal risque d'un manque d'huile moteur ?", answer:"Un risque de détérioration ou de casse du moteur." },
+  { id:'q12', cat:'qser', question:"Quelle peut être la conséquence d'une panne de dégivrage de la lunette arrière ?", answer:"Une insuffisance ou une absence de visibilité vers l'arrière." },
+  { id:'q13', cat:'qser', question:"Quelle est la signification d'un clignotant qui clignote plus rapidement que d'habitude ?", answer:"Le non-fonctionnement de l'une des ampoules." },
+  { id:'q14', cat:'qser', question:"Quelles sont les conditions à respecter pour contrôler le niveau d'huile ?", answer:"Moteur froid et sur un terrain plat." },
+  { id:'q15', cat:'qser', question:"Dans quels cas utilise-t-on les feux de brouillard arrière ?", answer:"Par temps de brouillard et neige." },
+  { id:'q16', cat:'qser', question:"À partir de quel taux d'alcoolémie, en période de permis probatoire, est-on en infraction ?", answer:"0,2 g/l, c'est-à-dire 0 verre, car dès le 1er verre ce seuil peut être dépassé." },
+  { id:'q17', cat:'qser', question:"Dans quels cas doit-on utiliser les feux de détresse ?", answer:"En cas de panne, d'accident ou de ralentissement important." },
+  { id:'q18', cat:'qser', question:"Pourquoi est-il important de bien régler son volant ? Citez deux exemples.", answer:"Le confort de conduite, l'accessibilité aux commandes, la visibilité du tableau de bord, l'efficacité des airbags." },
+  { id:'q19', cat:'qser', question:"Citez un cas d'utilisation de l'appel lumineux.", answer:"Pour avertir de son approche, en cas de danger, ou à la place de l'avertisseur sonore." },
+  { id:'q20', cat:'qser', question:"Citez deux éléments complémentaires permettant un désembuage efficace du pare-brise.", answer:"La commande de vitesse de ventilation, la commande d'air chaud, la climatisation." },
+  { id:'q21', cat:'qser', question:"Quel est le principal risque d'un manque d'huile moteur ? (formulation alternative)", answer:"Un risque de détérioration ou de casse du moteur." },
+  { id:'q22', cat:'qser', question:"Qu'est-ce qui peut provoquer la décharge de la batterie, moteur éteint ?", answer:"Les feux ou accessoires électriques en fonctionnement." },
+  { id:'q23', cat:'qser', question:"Quelle est la solution en cas de panne de batterie pour démarrer sans déplacer le véhicule ?", answer:"Brancher une deuxième batterie en parallèle (+ avec + et - avec -) ou la remplacer." },
+  { id:'q24', cat:'qser', question:"Quel est le risque de circuler avec un frein de parking mal desserré ?", answer:"Une dégradation du système de freinage." },
+  { id:'q25', cat:'qser', question:"Quelles sont les conséquences d'un mauvais réglage des feux de croisement ?", answer:"Une mauvaise vision vers l'avant et un risque d'éblouissement des autres usagers." },
+  { id:'q26', cat:'qser', question:"Quelle est la conséquence d'une température trop élevée du liquide de refroidissement ?", answer:"Une surchauffe ou une casse moteur." },
+  { id:'q27', cat:'qser', question:"Quelle est l'utilité des dispositifs réfléchissants sur un véhicule ?", answer:"Rendre visible le véhicule la nuit." },
+  { id:'q28', cat:'qser', question:"Quelle précaution prendre pour que les enfants à l'arrière ne puissent pas ouvrir leur portière ?", answer:"Actionner la sécurité enfant sur les deux portières arrière." },
+  { id:'q29', cat:'qser', question:"Par temps clair, à quelle distance les feux de position doivent-ils être visibles ?", answer:"À 150 mètres." },
+  { id:'q30', cat:'qser', question:"Quand utilise-t-on les feux de détresse ?", answer:"En cas de panne, d'accident ou de ralentissement important." },
+  { id:'q31', cat:'qser', question:"Qu'est-ce que l'aquaplanage, et quelle peut être sa conséquence ?", answer:"La présence d'un film d'eau entre le pneumatique et la chaussée pouvant entraîner une perte de contrôle du véhicule." },
+  { id:'q32', cat:'qser', question:"Comment désactiver rapidement le régulateur de vitesse sans actionner sa commande ?", answer:"En appuyant sur la pédale de frein ou d'embrayage." },
+  { id:'q33', cat:'qser', question:"Quelles sont les précautions à prendre lors du remplissage du réservoir ? (répétition)", answer:"Arrêter le moteur, ne pas fumer, ne pas téléphoner." },
+  { id:'q34', cat:'qser', question:"Dans quel cas peut-on utiliser l'avertisseur sonore en agglomération ?", answer:"En cas de danger immédiat." },
+  { id:'q35', cat:'qser', question:"Quel est le risque d'un manque d'huile moteur ? (formulation concise)", answer:"Un risque de détérioration ou de casse du moteur." },
+  { id:'q36', cat:'qser', question:"Dans quelle situation doit-on désactiver l'airbag du passager avant ?", answer:"Lors du transport d'un enfant à l'avant dans un siège auto dos à la route." },
+  { id:'q37', cat:'qser', question:"À quelle fréquence est-il préconisé de vérifier la pression des pneus ?", answer:"Chaque mois pour une utilisation normale, et avant chaque long trajet." },
+  { id:'q38', cat:'qser', question:"En règle générale, à partir de quel âge un enfant peut-il être installé sur le siège passager avant ?", answer:"10 ans." },
+  { id:'q39', cat:'qser', question:"Un défaut d'éclairage de la plaque lors du contrôle technique entraîne-t-il une contre-visite ?", answer:"Oui." },
+  { id:'q40', cat:'qser', question:"Si la sécurité enfant est enclenchée, est-il possible d'ouvrir la portière arrière depuis l'extérieur ?", answer:"Oui." },
+  { id:'q41', cat:'qser', question:"Peut-on utiliser les feux de brouillard arrière par forte pluie ?", answer:"Non." },
+  { id:'q42', cat:'qser', question:"Quelles sont les deux utilités des feux de recul ?", answer:"Éclairer la zone de recul la nuit et avertir les autres usagers de la manœuvre." },
+  { id:'q43', cat:'qser', question:"Quelle est l'utilité de l'appui-tête ?", answer:"Retenir le mouvement de la tête en cas de choc et limiter les blessures." },
+  { id:'q44', cat:'qser', question:"Quelle est la conséquence en cas de panne des feux de stop ?", answer:"Un manque d'information pour les usagers suiveurs et un risque de collision." },
+  { id:'q45', cat:'qser', question:"Quelle est la différence entre un voyant orange et un voyant rouge ?", answer:"Rouge : une anomalie de fonctionnement ou un danger. Orange : un élément important à surveiller." },
+  { id:'q46', cat:'qser', question:"Quel est le risque d'une mauvaise fermeture du capot en roulant ?", answer:"Un risque d'ouverture du capot pouvant entraîner un accident." },
+  { id:'q47', cat:'qser', question:"Quel peut être le risque de maintenir le recyclage de l'air de manière prolongée ?", answer:"Un risque de mauvaise visibilité par l'apparition de buée sur les surfaces vitrées." },
+  { id:'q48', cat:'qser', question:"Quel est le principal risque d'une absence de liquide lave-glace ?", answer:"Une mauvaise visibilité." },
+  { id:'q49', cat:'qser', question:"Quel est le risque de maintenir les feux de route lors d'un croisement ?", answer:"Un risque d'éblouissement des autres usagers." },
+  { id:'q50', cat:'qser', question:"Quelle est l'utilité des feux diurnes ?", answer:"Rendre le véhicule plus visible le jour." },
+  { id:'q51', cat:'qser', question:"En cas d'accident, dans quel délai le constat amiable doit-il être transmis à l'assureur ?", answer:"5 jours." },
+  { id:'q52', cat:'qser', question:"Utilise-t-on le triangle de pré-signalisation sur autoroute ?", answer:"Non." },
+  { id:'q53', cat:'qser', question:"Quelles sont les conséquences en cas de panne d'un feu de croisement ?", answer:"Une mauvaise visibilité et le risque d'être confondu avec un deux-roues." },
+  { id:'q54', cat:'qser', question:"Quelle est l'utilité d'un limiteur de vitesse ?", answer:"Ne pas dépasser la vitesse programmée par le conducteur." },
+  { id:'q55', cat:'qser', question:"Quelles sont les conséquences en cas de panne d'un feu de position arrière ?", answer:"Être mal vu et un risque de collision." },
+  { id:'q56', cat:'qser', question:"Pour une bonne visibilité vers l'arrière par temps de pluie, quelle commande peut-on actionner en plus de l'essuie-glace arrière ?", answer:"La commande de désembuage (ou dégivrage) arrière." },
+  { id:'q57', cat:'qser', question:"Lorsque vous transportez un poids important dans le coffre, quelles précautions prendre pour les pneumatiques et l'éclairage avant ?", answer:"Augmenter la pression des pneumatiques et régler la hauteur des feux avants." },
+  { id:'q58', cat:'qser', question:"Quels sont les risques de circuler avec des objets sur la plage arrière ?", answer:"Une mauvaise visibilité vers l'arrière et un risque de projection en cas de freinage brusque ou de choc." },
+  { id:'q59', cat:'qser', question:"À quelle fréquence est-il préconisé de vérifier la pression d'air des pneumatiques ?", answer:"Tous les mois." },
+  { id:'q60', cat:'qser', question:"Pour un capot s'ouvrant depuis l'avant, quelle est l'utilité du dispositif de sécurité ?", answer:"Empêcher l'ouverture du capot en circulation en cas de mauvais verrouillage." },
+  { id:'q61', cat:'qser', question:"Quelle est la principale conséquence d'un dispositif de lave-glace défaillant ?", answer:"Une mauvaise visibilité due à l'impossibilité de nettoyer le pare-brise." },
+  { id:'q62', cat:'qser', question:"Peut-on fixer tous les sièges enfant sur des attaches de type Isofix ?", answer:"Non, uniquement ceux compatibles avec ce type d'attache." },
+  { id:'q63', cat:'qser', question:"Quels sont les risques de circuler avec des objets sur la plage arrière ? (formulation 2)", answer:"Une mauvaise visibilité vers l'arrière et un risque de projection en cas de freinage brusque ou de choc." },
+
+  // PREMIERS SECOURS
+  { id:'s1', cat:'secours', question:"Comment et pourquoi protéger une zone de danger en cas d'accident de la route ?", answer:"En délimitant clairement et largement la zone de danger de façon visible, pour protéger les victimes et éviter un sur-accident." },
+  { id:'s2', cat:'secours', question:"Quels comportements adopter en cas de diffusion du signal d'alerte SAIP ?", answer:"Se mettre en sécurité, s'informer grâce aux médias et sites des autorités, respecter les consignes des autorités." },
+  { id:'s3', cat:'secours', question:"Comment est composé le signal d'alerte SAIP diffusé par les sirènes ?", answer:"Deux codes : le Signal National d'Alerte (SNA) — variation sur trois cycles successifs — et le signal de fin d'alerte — signal continu." },
+  { id:'s4', cat:'secours', question:"Sur autoroute, comment indiquer avec précision les lieux de l'accident depuis un téléphone portable ?", answer:"En indiquant le numéro de l'autoroute, le sens de circulation et le point kilométrique." },
+  { id:'s5', cat:'secours', question:"Comment vérifier la respiration d'une victime ?", answer:"Regarder si le ventre et la poitrine se soulèvent, et sentir de l'air à l'expiration." },
+  { id:'s6', cat:'secours', question:"Qu'est-ce qu'une perte de connaissance ?", answer:"C'est lorsque la victime ne répond pas et ne réagit pas, mais respire." },
+  { id:'s7', cat:'secours', question:"Si un dégagement d'urgence est nécessaire, où la victime doit-elle être déplacée ?", answer:"Dans un endroit suffisamment éloigné du danger et de ses conséquences." },
+  { id:'s8', cat:'secours', question:"En cas de panne ou d'accident, quel équipement de sécurité doit être porté avant de quitter le véhicule ?", answer:"Le gilet de haute visibilité (gilet jaune) doit être porté avant de sortir du véhicule." },
+  { id:'s9', cat:'secours', question:"Pourquoi l'alerte auprès des services de secours doit-elle être rapide et précise ?", answer:"Pour permettre aux services de secours d'apporter les moyens adaptés aux victimes dans le délai le plus court." },
+  { id:'s10', cat:'secours', question:"Quels sont les numéros d'urgence à composer ?", answer:"Le 18 (sapeurs-pompiers), le 15 (SAMU), le 112 (numéro européen valable dans toute l'UE)." },
+  { id:'s11', cat:'secours', question:"Quels comportements adopter en présence d'une victime qui ne répond pas, ne réagit pas, mais respire ?", answer:"La placer en Position Latérale de Sécurité (PLS), alerter les secours, surveiller la respiration jusqu'à l'arrivée des secours." },
+  { id:'s12', cat:'secours', question:"Quel est le danger si l'on complète le niveau du liquide de refroidissement lorsque le moteur est chaud ?", answer:"Un risque de brûlure." },
+  { id:'s13', cat:'secours', question:"Comment arrêter une hémorragie ?", answer:"En appuyant fortement sur l'endroit qui saigne avec les doigts ou avec la paume de la main, en mettant un tissu propre sur la plaie." },
+  { id:'s14', cat:'secours', question:"Hors autoroute, en cas de panne ou d'accident, où doit être placé le triangle de pré-signalisation ?", answer:"À une distance d'environ 30 m de la panne ou de l'accident, ou avant un virage, ou un sommet de côte." },
+  { id:'s15', cat:'secours', question:"Quelles sont les conditions pour réaliser le dégagement d'urgence d'une victime ?", answer:"La victime doit être visible, facile à atteindre, rien ne doit gêner son dégagement, et on doit être sûr(e) de pouvoir le réaliser." },
+  { id:'s16', cat:'secours', question:"Quelles sont les trois informations à transmettre aux services de secours ?", answer:"Le numéro de téléphone à partir duquel l'appel est émis, la nature du problème, et la localisation la plus précise possible." },
+  { id:'s17', cat:'secours', question:"Par quels moyens doit être réalisée l'alerte des secours ?", answer:"À l'aide d'un téléphone portable ou, à défaut, d'un téléphone fixe ou d'une borne d'appel d'urgence." },
+  { id:'s18', cat:'secours', question:"Quel comportement adopter en présence d'une victime en arrêt cardiaque ?", answer:"ALERTER immédiatement les secours, MASSER (réanimation cardio-pulmonaire), DÉFIBRILLER avec un DAE si possible." },
+  { id:'s19', cat:'secours', question:"Dans quel cas peut-on positionner une victime en Position Latérale de Sécurité (PLS) ?", answer:"Si la victime ne répond pas, ne réagit pas et respire." },
+  { id:'s20', cat:'secours', question:"Dans quelle situation peut-on déplacer une victime ?", answer:"En présence d'un danger réel, immédiat et non contrôlable. Ce déplacement doit rester exceptionnel." },
+  { id:'s21', cat:'secours', question:"Quel est l'objectif du Signal d'Alerte et d'Information des Populations (SAIP) ?", answer:"Avertir la population d'un danger imminent ou qu'un événement grave est en train de se produire." },
+  { id:'s22', cat:'secours', question:"Comment est diffusée l'alerte émise par le SAIP ?", answer:"Grâce aux sirènes, aux médias tels que Radio France et France Télévision, et via l'application SAIP." },
+  { id:'s23', cat:'secours', question:"À partir de quel âge peut-on suivre une formation aux premiers secours ?", answer:"À partir de 10 ans." },
+  { id:'s24', cat:'secours', question:"Pourquoi faut-il pratiquer immédiatement une réanimation cardio-pulmonaire sur une victime en arrêt cardiaque ?", answer:"Car les lésions du cerveau surviennent dès les premières minutes." },
+  { id:'s25', cat:'secours', question:"Quels sont les risques pour une personne en perte de connaissance allongée sur le dos ?", answer:"L'arrêt respiratoire et l'arrêt cardiaque." },
+  { id:'s26', cat:'secours', question:"Lors d'un appel avec les services de secours, pourquoi attendre que le correspondant vous autorise à raccrocher ?", answer:"Car il peut conseiller ou guider dans la réalisation des gestes à faire (ou ne pas faire) jusqu'à l'arrivée des secours." },
+  { id:'s27', cat:'secours', question:"À quel moment peut-on mettre fin à un appel avec les secours ?", answer:"Uniquement lorsque le correspondant nous invite à le faire." },
+  { id:'s28', cat:'secours', question:"Citez les trois manières d'évaluer l'état de conscience d'une victime.", answer:"Poser des questions simples, secouer doucement les épaules, prendre la main en demandant d'exécuter un geste simple (\"serrez-moi la main\")." },
+  { id:'s29', cat:'secours', question:"Pourquoi ne faut-il pas laisser une personne en perte de connaissance allongée sur le dos ?", answer:"Elle risque un étouffement par des liquides présents dans la gorge ou la chute de la langue en arrière." },
+  { id:'s30', cat:'secours', question:"L'utilisation d'un DAE sur une victime qui n'est pas en arrêt cardiaque présente-t-elle un risque ?", answer:"Non, car le défibrillateur se déclenche uniquement quand la victime est en arrêt cardiaque." },
+  { id:'s31', cat:'secours', question:"Qu'est-ce qu'une hémorragie ?", answer:"Une perte de sang prolongée qui ne s'arrête pas. Elle imbibe de sang un mouchoir en quelques secondes." },
+  { id:'s32', cat:'secours', question:"Quels sont les signes d'un arrêt cardiaque ?", answer:"La victime ne répond pas, ne réagit pas et ne respire pas, ou présente une respiration anormale." },
+  { id:'s33', cat:'secours', question:"Qu'est-ce qu'un défibrillateur automatisé externe (DAE) ?", answer:"Un appareil qui peut permettre de rétablir une activité cardiaque normale à une victime en arrêt cardiaque." },
+  { id:'s34', cat:'secours', question:"Quels sont les risques pour une personne victime d'une hémorragie ?", answer:"Une détresse circulatoire ou un arrêt cardiaque." },
+  { id:'s35', cat:'secours', question:"Qu'est-ce qu'un arrêt cardiaque ?", answer:"Le cœur ne fonctionne plus, ou fonctionne d'une façon anarchique." },
+  { id:'s36', cat:'secours', question:"Quel est le risque principal d'un arrêt cardiaque sans intervention des secours ?", answer:"La mort de la victime, qui survient en quelques minutes." },
+
+  // VÉRIFICATIONS
+  { id:'v1', cat:'verif', question:"Comment régler la hauteur des feux ?", answer:"En utilisant le dispositif de réglage situé en général à gauche du volant." },
+  { id:'v2', cat:'verif', question:"Comment et où vérifier le remplissage du lave-glace ?", answer:"Ouvrir le capot et montrer le bocal du lave-glace. Si difficultés pour ouvrir le capot, l'accompagnateur peut indiquer comment procéder." },
+  { id:'v3', cat:'verif', question:"Comment mettre le rétroviseur intérieur en position 'nuit' ?", answer:"Actionner la manette de bascule sous le rétroviseur. Si le véhicule possède un système automatique, l'indiquer." },
+  { id:'v4', cat:'verif', question:"Comment contrôler l'état du flanc d'un pneumatique ?", answer:"Examiner le flanc : il doit être en bon état, sans bosse ni coupure. Toute anomalie doit être signalée." },
+  { id:'v5', cat:'verif', question:"Comment vérifier l'état et la propreté des plaques d'immatriculation ?", answer:"Vérifier les plaques à l'avant et à l'arrière : elles doivent être propres et en bon état. Toute anomalie doit être signalée." },
+  { id:'v6', cat:'verif', question:"Comment vérifier la présence du gilet de haute visibilité ?", answer:"Indiquer où il se trouve sans obligation de le sortir. Le gilet doit être accessible depuis l'habitacle." },
+  { id:'v7', cat:'verif', question:"Comment vérifier le niveau du liquide de frein ?", answer:"Ouvrir le capot et montrer que le niveau est entre le mini et le maxi sur le bocal transparent." },
+  { id:'v8', cat:'verif', question:"Comment vérifier la présence du certificat d'immatriculation (carte grise) ?", answer:"Le présenter. La photocopie est acceptée." },
+  { id:'v9', cat:'verif', question:"Comment contrôler l'état des balais d'essuie-glace ?", answer:"Vérifier visuellement l'état de tous les balais : absence de déchirure, bonne souplesse. Toute anomalie doit être signalée." },
+  { id:'v10', cat:'verif', question:"Comment indiquer le niveau de carburant ?", answer:"Montrer l'indicateur de niveau de carburant sur le tableau de bord." },
+  { id:'v11', cat:'verif', question:"Comment vérifier le remplissage du liquide de refroidissement ?", answer:"Ouvrir le capot et montrer le bocal de liquide de refroidissement. Vérifier que le niveau est entre le mini et le maxi." },
+  { id:'v12', cat:'verif', question:"Comment actionner le dégivrage de la lunette arrière ?", answer:"Actionner la commande et montrer le voyant correspondant qui s'allume sur le tableau de bord." },
+  { id:'v13', cat:'verif', question:"Comment contrôler les clignotants côté trottoir ?", answer:"Les actionner et vérifier qu'ils sont propres, en bon état et fonctionnent. Toute anomalie doit être signalée." },
+  { id:'v14', cat:'verif', question:"Comment localiser le voyant d'alerte de pression d'huile insuffisante ?", answer:"Montrer sur le tableau de bord le voyant en forme d'huile qui s'allume en cas de pression insuffisante." },
+  { id:'v15', cat:'verif', question:"Comment contrôler les feux de brouillard arrière ?", answer:"Vérifier qu'ils sont propres, en bon état et fonctionnent. Toute anomalie doit être signalée." },
+  { id:'v16', cat:'verif', question:"Comment vérifier la présence de l'éthylotest ?", answer:"Le localiser dans le véhicule et le présenter." },
+  { id:'v17', cat:'verif', question:"Comment contrôler les feux de détresse ?", answer:"Les actionner et vérifier à l'avant et à l'arrière qu'ils clignotent. Toute anomalie doit être signalée." },
+  { id:'v18', cat:'verif', question:"Comment montrer la commande de réglage du volant ?", answer:"Montrer l'emplacement de la commande. Il n'est pas demandé de changer le réglage." },
+  { id:'v19', cat:'verif', question:"Comment contrôler les feux de route ?", answer:"Allumer les feux de route, vérifier qu'ils sont propres, en bon état et fonctionnent. Montrer le voyant bleu correspondant." },
+  { id:'v20', cat:'verif', question:"Comment diriger l'air vers le pare-brise pour désembuer ?", answer:"Actionner la commande de distribution d'air vers le pare-brise (ou utiliser la position auto si disponible)." },
+  { id:'v21', cat:'verif', question:"Comment contrôler le niveau d'huile moteur ?", answer:"Ouvrir le capot, montrer la jauge (dipstick). Pas de manipulation exigée. Si difficultés pour ouvrir le capot, l'accompagnateur peut aider." },
+  { id:'v22', cat:'verif', question:"Comment localiser le voyant d'alerte de défaut de batterie ?", answer:"Montrer le voyant en forme de batterie sur le tableau de bord." },
+  { id:'v23', cat:'verif', question:"Comment localiser la batterie du véhicule ?", answer:"Ouvrir le capot et montrer l'emplacement de la batterie. Si difficultés, l'accompagnateur peut aider." },
+  { id:'v24', cat:'verif', question:"Quelle couleur est le voyant indiquant une défaillance du système de freinage ?", answer:"Le voyant est rouge." },
+  { id:'v25', cat:'verif', question:"Comment contrôler les feux de croisement ?", answer:"Allumer les feux de croisement, vérifier qu'ils sont propres, en bon état et fonctionnent. Toute anomalie doit être signalée." },
+  { id:'v26', cat:'verif', question:"Comment localiser le voyant d'alerte de température élevée du liquide de refroidissement ?", answer:"Montrer sur le tableau de bord le voyant en forme de thermomètre." },
+  { id:'v27', cat:'verif', question:"Comment vérifier les dispositifs réfléchissants ?", answer:"Vérifier qu'ils sont propres et en bon état. Toute anomalie doit être signalée." },
+  { id:'v28', cat:'verif', question:"Comment localiser le voyant de mauvaise fermeture d'une portière ?", answer:"Montrer sur le tableau de bord le voyant correspondant (silhouette de voiture avec portière ouverte)." },
+  { id:'v29', cat:'verif', question:"Comment contrôler les feux de position à l'avant et à l'arrière ?", answer:"Les allumer et vérifier qu'ils sont propres, en bon état et fonctionnent. Toute anomalie doit être signalée." },
+  { id:'v30', cat:'verif', question:"Comment actionner les feux de détresse ?", answer:"Appuyer sur le bouton rouge/orange triangulaire généralement situé au centre du tableau de bord." },
+  { id:'v31', cat:'verif', question:"Comment repérer le témoin d'usure de la bande de roulement sur un pneumatique ?", answer:"Sur le flanc du pneu, un petit triangle (▲) ou la mention TWI indique l'emplacement du témoin d'usure dans la bande de roulement." },
+  { id:'v32', cat:'verif', question:"Comment montrer la commande du régulateur de vitesse ?", answer:"Montrer l'emplacement de la commande (souvent sur le volant ou sur un levier) sans l'actionner." },
+  { id:'v33', cat:'verif', question:"Comment ouvrir la trappe à carburant ?", answer:"Actionner la commande d'ouverture (levier intérieur ou bouton) et vérifier la bonne fermeture du bouchon." },
+  { id:'v34', cat:'verif', question:"Comment localiser la commande de l'avertisseur sonore ?", answer:"Montrer l'emplacement sur le volant sans l'actionner." },
+  { id:'v35', cat:'verif', question:"Comment localiser l'orifice de remplissage de l'huile moteur ?", answer:"Ouvrir le capot et montrer le bouchon de remplissage d'huile." },
+  { id:'v36', cat:'verif', question:"Comment montrer la commande de désactivation de l'airbag passager avant ?", answer:"Montrer l'emplacement de la commande, souvent dans la boîte à gants ou sur le tableau de bord." },
+  { id:'v37', cat:'verif', question:"Comment lire la pression préconisée pour les pneumatiques arrières avec charge ?", answer:"À l'aide de la plaque indicative généralement sur le montant de la portière, donner la valeur correspondante." },
+  { id:'v38', cat:'verif', question:"Comment localiser le voyant d'absence de bouclage de la ceinture conducteur ?", answer:"Montrer le voyant en forme de personnage avec ceinture sur le tableau de bord." },
+  { id:'v39', cat:'verif', question:"Comment vérifier l'éclairage de la plaque d'immatriculation arrière ?", answer:"Allumer les feux de position et vérifier que la plaque est bien éclairée. Toute anomalie doit être signalée." },
+  { id:'v40', cat:'verif', question:"Comment vérifier la présence de l'attestation d'assurance et de sa vignette ?", answer:"Présenter le document et vérifier la présence de la vignette sur le pare-brise." },
+  { id:'v41', cat:'verif', question:"Comment indiquer l'emplacement de la sécurité enfant sur une portière arrière ?", answer:"Montrer le mécanisme de sécurité enfant situé sur le bord de la portière arrière." },
+  { id:'v42', cat:'verif', question:"Comment allumer le feu de brouillard arrière et identifier le voyant correspondant ?", answer:"Actionner la commande des feux de brouillard arrière et montrer le voyant orange/ambre qui s'allume sur le tableau de bord." },
+  { id:'v43', cat:'verif', question:"Comment contrôler les feux de recul avec l'aide de l'accompagnateur ?", answer:"Passer en marche arrière pendant que l'accompagnateur vérifie à l'arrière que les feux de recul s'allument." },
+  { id:'v44', cat:'verif', question:"Comment régler la hauteur de l'appui-tête ?", answer:"Montrer comment faire monter ou descendre l'appui-tête pour qu'il soit à la hauteur de la tête." },
+  { id:'v45', cat:'verif', question:"Comment contrôler les feux de stop avec l'aide de l'accompagnateur ?", answer:"Appuyer sur la pédale de frein pendant que l'accompagnateur vérifie à l'arrière que les feux stop s'allument." },
+  { id:'v46', cat:'verif', question:"Quelle couleur est le voyant indiquant que le feu de brouillard arrière est allumé ?", answer:"Le voyant est orange (ou ambre)." },
+  { id:'v47', cat:'verif', question:"Comment ouvrir et refermer le capot en vérifiant sa bonne fermeture ?", answer:"Actionner la commande intérieure, puis soulever le capot depuis l'extérieur en tirant sur le loquet de sécurité, l'ouvrir, puis le refermer fermement en vérifiant le verrouillage." },
+  { id:'v48', cat:'verif', question:"Comment localiser la commande de recyclage de l'air ?", answer:"Montrer la commande de recyclage d'air sur la console de chauffage/climatisation (pictogramme voiture avec flèche circulaire)." },
+  { id:'v49', cat:'verif', question:"Comment montrer l'orifice de remplissage du lave-glace ?", answer:"Ouvrir le capot et montrer le bouchon du bocal de lave-glace (souvent avec le pictogramme d'un jet d'eau)." },
+  { id:'v50', cat:'verif', question:"Comment allumer les feux de route et montrer le voyant correspondant ?", answer:"Pousser la manette des feux vers l'avant (ou appuyer dessus) et montrer le voyant bleu en forme de phare qui s'allume." },
+  { id:'v51', cat:'verif', question:"Comment contrôler les feux diurnes ?", answer:"Démarrer le véhicule et vérifier que les feux diurnes s'allument automatiquement, qu'ils sont propres et en bon état." },
+  { id:'v52', cat:'verif', question:"Comment vérifier la présence du constat amiable ?", answer:"Chercher le document dans le véhicule (boîte à gants généralement) et le présenter." },
+  { id:'v53', cat:'verif', question:"Comment vérifier la présence du triangle de pré-signalisation ?", answer:"Localiser le triangle (coffre généralement) et indiquer où il se trouve." },
+  { id:'v54', cat:'verif', question:"Comment contrôler l'emplacement où s'effectue le changement d'une ampoule à l'avant ?", answer:"Ouvrir le capot et montrer l'emplacement des projecteurs avant." },
+  { id:'v55', cat:'verif', question:"Comment faire fonctionner les essuie-glaces avant sur la position la plus rapide ?", answer:"Actionner le levier/bague des essuie-glaces jusqu'à la position de vitesse maximale." },
+  { id:'v56', cat:'verif', question:"Comment montrer la commande du limiteur de vitesse (si équipé) ?", answer:"Montrer l'emplacement de la commande du limiteur de vitesse sur le volant ou sur un levier." },
+  { id:'v57', cat:'verif', question:"Comment montrer l'emplacement où s'effectue le changement d'une ampoule à l'arrière ?", answer:"Montrer l'accès aux feux arrière, généralement par l'intérieur du coffre." },
+  { id:'v58', cat:'verif', question:"Comment faire fonctionner l'essuie-glace arrière ?", answer:"Actionner la commande dédiée à l'essuie-glace arrière (souvent sur la même bague que les essuie-glaces avant, ou un bouton séparé)." },
+  { id:'v59', cat:'verif', question:"Comment ouvrir et refermer le coffre en vérifiant sa bonne fermeture ?", answer:"Ouvrir le coffre (via la commande intérieure ou extérieure), puis le refermer fermement en s'assurant qu'il est bien verrouillé." },
+  { id:'v60', cat:'verif', question:"Comment localiser et présenter les attaches Isofix ?", answer:"Montrer les points d'ancrage Isofix généralement situés entre le dossier et l'assise des sièges arrière (obligatoires sur les véhicules neufs depuis 2011)." },
+  { id:'v61', cat:'verif', question:"Comment localiser le voyant indiquant une baisse de pression d'air d'un pneumatique ?", answer:"Montrer sur le tableau de bord le voyant TPMS (pression des pneus), obligatoire sur les véhicules neufs depuis le 01/11/2014." },
+  { id:'v62', cat:'verif', question:"Comment procéder à l'ouverture et fermeture du capot en vérifiant le verrouillage ?", answer:"Tirer sur la commande intérieure pour déverrouiller, ouvrir depuis l'extérieur en tirant le loquet de sécurité, puis refermer en poussant fermement pour s'assurer du verrouillage." },
+  { id:'v63', cat:'verif', question:"Comment montrer l'emplacement des gicleurs de lave-glace avant ?", answer:"Ouvrir le capot ou montrer sur le capot les buses de lave-glace orientées vers le pare-brise." },
+];
+
+// =====================
+// STATE
+// =====================
+let deck = [...questions];
+let currentIdx = 0;
+let isFlipped = false;
+let progress    = JSON.parse(localStorage.getItem('permis_progress')    || '{}');
+let savedState  = JSON.parse(localStorage.getItem('permis_state')       || '{}');
+let activeFlashFilter = savedState.filter  || 'all';
+let browseCat   = 'all';
+let browseSearch = '';
+let currentBrowseIdx = 0;
+let sessionKnown = 0;
+let sessionTotal = 0;
+let saveTimer = null;
+
+// =====================
+// PERSISTENCE HELPERS
+// =====================
+
+/**
+ * Sauvegarde l'état complet dans le localStorage :
+ *   - progress  : statut par carte (known / review)
+ *   - state     : filtre actif + IDs du deck dans l'ordre + position courante
+ */
+function saveAll() {
+  // progress est déjà sauvegardé ponctuellement dans markCard/resetProgress
+  // On sauvegarde l'état de navigation
+  const state = {
+    filter:   activeFlashFilter,
+    deckIds:  deck.map(q => q.id),
+    idx:      currentIdx,
+    savedAt:  Date.now()
+  };
+  localStorage.setItem('permis_state', JSON.stringify(state));
+  flashSaveIndicator();
+}
+
+/** Affiche brièvement le badge "Sauvegardé ✓" dans le header */
+let _saveFlashTimeout = null;
+function flashSaveIndicator() {
+  const el = document.getElementById('save-indicator');
+  document.getElementById('save-label').textContent = '✓ Sauvegardé';
+  el.style.opacity = '1';
+  clearTimeout(_saveFlashTimeout);
+  _saveFlashTimeout = setTimeout(() => { el.style.opacity = '0'; }, 2000);
+}
+
+/** Sauvegarde différée (debounce 300 ms) — appelée à chaque navigation */
+function scheduleSave() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveAll, 300);
+}
+
+/** Restaure le deck depuis le localStorage au démarrage */
+function restoreDeck() {
+  const s = savedState;
+  if (!s.deckIds || !s.deckIds.length) return false;
+  const restored = s.deckIds.map(id => questions.find(q => q.id === id)).filter(Boolean);
+  if (!restored.length) return false;
+  deck = restored;
+  currentIdx = Math.min(s.idx || 0, deck.length - 1);
+  sessionTotal = deck.length;
+  return true;
+}
+
+// =====================
+// INIT
+// =====================
+function init() {
+  updateCounts();
+
+  // Tente de restaurer la session précédente
+  const restored = restoreDeck();
+  if (!restored) buildDeck();
+  else {
+    // Appliquer le filtre sauvegardé sans reconstruire le deck
+    _applyFilterUI(activeFlashFilter);
+    sessionKnown = 0;
+    document.getElementById('session-complete').style.display = 'none';
+    document.getElementById('card-area').style.display = 'block';
+    document.getElementById('result-btns').style.display = 'none';
+    document.getElementById('card-nav').style.display = 'flex';
+  }
+
+  renderCard();
+  renderGrid();
+  updateProgressSection();
+  updateTabCounts();
+
+  // Affiche "reprise" si on a restauré une session en cours
+  if (restored && currentIdx > 0) {
+    setTimeout(() => showSnack('↩️ Session restaurée — carte ' + (currentIdx + 1) + ' / ' + deck.length), 400);
+  }
+}
+
+/** Met à jour l'UI des boutons de filtre sans reconstruire le deck */
+function _applyFilterUI(cat) {
+  document.querySelectorAll('.controls .btn-ghost').forEach(b => b.style.opacity = '0.6');
+  if (cat !== 'all') {
+    const idx = ['qser','secours','verif'].indexOf(cat);
+    if (idx >= 0) document.querySelectorAll('.controls .btn-ghost')[idx].style.opacity = '1';
+  } else {
+    document.querySelectorAll('.controls .btn-ghost').forEach(b => b.style.opacity = '1');
+  }
+}
+
+function updateCounts() {
+  document.getElementById('qser-count').textContent = questions.filter(q=>q.cat==='qser').length;
+  document.getElementById('secours-count').textContent = questions.filter(q=>q.cat==='secours').length;
+  document.getElementById('verif-count').textContent = questions.filter(q=>q.cat==='verif').length;
+}
+
+function updateTabCounts() {
+  document.getElementById('tab-count-flash').textContent = deck.length;
+  document.getElementById('tab-count-browse').textContent = questions.length;
+}
+
+// =====================
+// SECTION NAV
+// =====================
+function showSection(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('section-' + name).classList.add('active');
+  event.currentTarget.classList.add('active');
+  if (name === 'progress') updateProgressSection();
+  if (name === 'browse') renderGrid();
+}
+
+// =====================
+// FLASHCARDS
+// =====================
+function buildDeck() {
+  let filtered = questions;
+  if (activeFlashFilter !== 'all') {
+    filtered = questions.filter(q => q.cat === activeFlashFilter);
+  }
+  deck = [...filtered];
+  currentIdx = 0;
+  sessionKnown = 0;
+  sessionTotal = deck.length;
+  isFlipped = false;
+  document.getElementById('flashcard').classList.remove('flipped');
+  document.getElementById('session-complete').style.display = 'none';
+  document.getElementById('card-area').style.display = 'block';
+  document.getElementById('result-btns').style.display = 'none';
+  document.getElementById('card-nav').style.display = 'flex';
+  renderCard();
+  updateTabCounts();
+  scheduleSave();
+}
+
+function toggleFilter(cat) {
+  activeFlashFilter = (activeFlashFilter === cat) ? 'all' : cat;
+  _applyFilterUI(activeFlashFilter);
+  buildDeck();
+}
+
+function shuffleDeck() {
+  deck = deck.sort(() => Math.random() - 0.5);
+  currentIdx = 0;
+  isFlipped = false;
+  document.getElementById('flashcard').classList.remove('flipped');
+  document.getElementById('result-btns').style.display = 'none';
+  renderCard();
+  scheduleSave();
+  showSnack('🔀 Cartes mélangées !');
+}
+
+function renderCard() {
+  if (!deck.length) return;
+  const q = deck[currentIdx];
+  const total = deck.length;
+
+  document.getElementById('card-question').textContent = q.question;
+  document.getElementById('card-answer').textContent = q.answer;
+  document.getElementById('card-num').textContent = '#' + (currentIdx + 1);
+
+  const badge = document.getElementById('card-badge');
+  badge.className = 'card-category-badge';
+  if (q.cat === 'qser') { badge.classList.add('badge-qser'); badge.textContent = '🔵 Sécurité routière'; }
+  else if (q.cat === 'secours') { badge.classList.add('badge-secours'); badge.textContent = '🔴 Premiers secours'; }
+  else { badge.classList.add('badge-verif'); badge.textContent = '🟠 Vérification'; }
+
+  document.getElementById('nav-counter').textContent = (currentIdx + 1) + ' / ' + total;
+  document.getElementById('progress-label').textContent = 'Carte ' + (currentIdx + 1) + ' sur ' + total;
+  const pct = Math.round(((currentIdx + 1) / total) * 100);
+  document.getElementById('progress-pct').textContent = pct + '%';
+  document.getElementById('progress-fill').style.width = pct + '%';
+
+  document.getElementById('btn-prev').disabled = currentIdx === 0;
+  document.getElementById('btn-next').disabled = currentIdx === total - 1;
+
+  const sub = { all: 'Toutes catégories', qser: 'Sécurité routière', secours: 'Premiers secours', verif: 'Vérifications' };
+  document.getElementById('flash-subtitle').textContent = sub[activeFlashFilter] || 'Mode apprentissage';
+}
+
+function flipCard() {
+  isFlipped = !isFlipped;
+  document.getElementById('flashcard').classList.toggle('flipped', isFlipped);
+  document.getElementById('result-btns').style.display = isFlipped ? 'flex' : 'none';
+}
+
+function markCard(know) {
+  const q = deck[currentIdx];
+  progress[q.id] = know ? 'known' : 'review';
+  localStorage.setItem('permis_progress', JSON.stringify(progress));
+  if (know) sessionKnown++;
+  
+  if (currentIdx < deck.length - 1) {
+    currentIdx++;
+    isFlipped = false;
+    document.getElementById('flashcard').classList.remove('flipped');
+    document.getElementById('result-btns').style.display = 'none';
+    renderCard();
+    saveAll(); // sauvegarde progress + position en une fois
+  } else {
+    saveAll();
+    showSessionComplete();
+  }
+}
+
+function prevCard() {
+  if (currentIdx > 0) {
+    currentIdx--;
+    isFlipped = false;
+    document.getElementById('flashcard').classList.remove('flipped');
+    document.getElementById('result-btns').style.display = 'none';
+    renderCard();
+    scheduleSave();
+  }
+}
+
+function nextCard() {
+  if (currentIdx < deck.length - 1) {
+    currentIdx++;
+    isFlipped = false;
+    document.getElementById('flashcard').classList.remove('flipped');
+    document.getElementById('result-btns').style.display = 'none';
+    renderCard();
+    scheduleSave();
+  }
+}
+
+function showSessionComplete() {
+  document.getElementById('card-area').style.display = 'none';
+  document.getElementById('result-btns').style.display = 'none';
+  document.getElementById('card-nav').style.display = 'none';
+  const completeEl = document.getElementById('session-complete');
+  completeEl.style.display = 'block';
+
+  const pct = sessionTotal > 0 ? Math.round((sessionKnown / sessionTotal) * 100) : 0;
+  document.getElementById('score-text').textContent = pct + '%';
+  document.getElementById('score-ring').style.setProperty('--pct', pct * 3.6 + 'deg');
+  
+  let msg = '';
+  if (pct >= 90) msg = `Excellent ! Vous avez maîtrisé ${sessionKnown} sur ${sessionTotal} cartes. 🏆`;
+  else if (pct >= 70) msg = `Bien ! ${sessionKnown} sur ${sessionTotal} cartes maîtrisées. Continuez ! 💪`;
+  else msg = `${sessionKnown} sur ${sessionTotal} cartes maîtrisées. Continuez à réviser ! 📚`;
+  document.getElementById('session-msg').textContent = msg;
+}
+
+function restartWithWeak() {
+  const weak = questions.filter(q => progress[q.id] === 'review' || !progress[q.id]);
+  if (!weak.length) {
+    showSnack('🎉 Toutes les cartes sont maîtrisées !');
+    return;
+  }
+  deck = [...weak].sort(() => Math.random() - 0.5);
+  currentIdx = 0;
+  sessionKnown = 0;
+  sessionTotal = deck.length;
+  isFlipped = false;
+  document.getElementById('flashcard').classList.remove('flipped');
+  document.getElementById('session-complete').style.display = 'none';
+  document.getElementById('card-area').style.display = 'block';
+  document.getElementById('result-btns').style.display = 'none';
+  document.getElementById('card-nav').style.display = 'flex';
+  renderCard();
+  scheduleSave();
+  showSnack('🔁 ' + weak.length + ' cartes à revoir chargées');
+}
+
+function restartAll() {
+  buildDeck(); // buildDeck appelle déjà scheduleSave
+}
+
+function openCard(idx) {
+  showSection('flash');
+  document.querySelectorAll('.nav-tab')[0].classList.add('active');
+  document.querySelectorAll('.nav-tab')[1].classList.remove('active');
+}
+
+// =====================
+// BROWSE / GRID
+// =====================
+function renderGrid() {
+  const grid = document.getElementById('questions-grid');
+  let filtered = questions.filter(q => {
+    const matchCat = browseCat === 'all' || 
+                     (browseCat === 'known' && progress[q.id] === 'known') ||
+                     (browseCat === 'to-review' && progress[q.id] === 'review') ||
+                     q.cat === browseCat;
+    const matchSearch = !browseSearch || 
+                        q.question.toLowerCase().includes(browseSearch.toLowerCase()) ||
+                        q.answer.toLowerCase().includes(browseSearch.toLowerCase());
+    return matchCat && matchSearch;
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="empty" style="grid-column:1/-1">🔍 Aucune question ne correspond à votre recherche.</div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map((q, i) => {
+    const status = progress[q.id];
+    const badgeClass = { qser: 'badge-qser', secours: 'badge-secours', verif: 'badge-verif' }[q.cat];
+    const catLabel = { qser: '🔵 Sécurité routière', secours: '🔴 Premiers secours', verif: '🟠 Vérification' }[q.cat];
+    const statusIcon = status === 'known' ? '✅' : status === 'review' ? '🔁' : '';
+    return `
+      <div class="q-card ${status || ''}" onclick="openQFromBrowse('${q.id}')">
+        ${statusIcon ? `<span class="q-card-status">${statusIcon}</span>` : ''}
+        <div class="q-card-badge q-card-badge2 ${badgeClass}">${catLabel}</div>
+        <div class="q-card-question">${q.question}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function openQFromBrowse(id) {
+  const idx = questions.findIndex(q => q.id === id);
+  if (idx < 0) return;
+  // Switch to flashcard mode with this question
+  deck = [questions[idx]];
+  currentIdx = 0;
+  sessionTotal = 1;
+  sessionKnown = 0;
+  isFlipped = false;
+  document.getElementById('flashcard').classList.remove('flipped');
+  document.getElementById('session-complete').style.display = 'none';
+  document.getElementById('card-area').style.display = 'block';
+  document.getElementById('result-btns').style.display = 'none';
+  document.getElementById('card-nav').style.display = 'flex';
+  renderCard();
+  // Switch tab
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('section-flash').classList.add('active');
+  document.querySelectorAll('.nav-tab')[0].classList.add('active');
+}
+
+function setFilter(cat, el) {
+  browseCat = cat;
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active', 'all', 'qser', 'secours', 'verif'));
+  el.classList.add('active');
+  if (['all','qser','secours','verif'].includes(cat)) el.classList.add(cat);
+  renderGrid();
+}
+
+function filterQuestions(val) {
+  browseSearch = val;
+  renderGrid();
+}
+
+// =====================
+// PROGRESS
+// =====================
+function updateProgressSection() {
+  const total = questions.length;
+  const known = questions.filter(q => progress[q.id] === 'known').length;
+  const review = questions.filter(q => progress[q.id] === 'review').length;
+  const unseen = total - known - review;
+
+  document.getElementById('stat-total').textContent = total;
+  document.getElementById('stat-known').textContent = known;
+  document.getElementById('stat-review').textContent = review;
+  document.getElementById('stat-unseen').textContent = unseen;
+
+  const globalPct = Math.round((known / total) * 100);
+  document.getElementById('global-pct').textContent = globalPct + '%';
+  document.getElementById('global-fill').style.width = globalPct + '%';
+
+  const cats = ['qser','secours','verif'];
+  cats.forEach(cat => {
+    const qs = questions.filter(q => q.cat === cat);
+    const k = qs.filter(q => progress[q.id] === 'known').length;
+    const pct = qs.length ? Math.round((k / qs.length) * 100) : 0;
+    document.getElementById('fill-' + cat).style.width = pct + '%';
+    document.getElementById('pct-' + cat).textContent = pct + '%';
+    document.getElementById('num-' + cat).textContent = k + ' / ' + qs.length;
+  });
+}
+
+function resetProgress() {
+  if (confirm('Réinitialiser toute votre progression ?')) {
+    progress = {};
+    savedState = {};
+    localStorage.removeItem('permis_progress');
+    localStorage.removeItem('permis_state');
+    updateProgressSection();
+    renderGrid();
+    buildDeck();
+    showSnack('🗑️ Progression réinitialisée');
+  }
+}
+
+// =====================
+// SNACKBAR
+// =====================
+function showSnack(msg) {
+  const snack = document.getElementById('snackbar');
+  snack.textContent = msg;
+  snack.classList.add('show');
+  setTimeout(() => snack.classList.remove('show'), 2500);
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('section-flash').classList.contains('active')) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextCard();
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') prevCard();
+  else if (e.key === ' ') { e.preventDefault(); flipCard(); }
+  else if (e.key === 'y' || e.key === 'Y') { if (isFlipped) markCard(true); }
+  else if (e.key === 'n' || e.key === 'N') { if (isFlipped) markCard(false); }
+});
+
+// =====================
+// STYLE BADGE OVERRIDE
+// =====================
+const styleEl = document.createElement('style');
+styleEl.textContent = `.q-card-badge2 { display:inline-flex; padding:3px 10px; border-radius:100px; font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:10px; }`;
+document.head.appendChild(styleEl);
+
+// =====================
+// START
+// =====================
+init();
+</script>
+</body>
+</html>
